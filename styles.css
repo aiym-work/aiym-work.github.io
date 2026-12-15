@@ -62,37 +62,42 @@ a { color: inherit; }
   position: relative;
   z-index: 1;
   width: min(1120px, calc(100% - 56px));
-  margin: 38px auto;
+  min-height: 100vh;
+  margin: 0 auto;
   --lace-band-size: 76px;
-  padding: var(--lace-band-size);
+  --lace-run-length: 100vh;
+  padding: 0 var(--lace-band-size);
   background: transparent;
   box-shadow: 0 24px 70px rgba(57, 84, 103, .18), 0 4px 12px rgba(57, 84, 103, .08);
 }
 .lace-frame::before,
 .lace-frame::after {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: calc(var(--lace-band-size) / 2);
+  width: var(--lace-run-length, 100%);
+  height: var(--lace-band-size);
+  background-image: url("vecteezy_delicate-white-lace-ribbon-trim-with-scalloped-floral_87239088.png");
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: auto 100%;
   content: "";
   pointer-events: none;
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 .lace-frame::before {
   z-index: 2;
-  background-image: url("assets/lace-trim-top.png"), url("assets/lace-trim.png");
-  background-repeat: repeat-x, repeat-x;
-  background-position: center top, center bottom;
-  background-size: auto var(--lace-band-size);
 }
 .lace-frame::after {
   z-index: 3;
-  background-image: url("assets/lace-trim-left.png"), url("assets/lace-trim-right.png");
-  background-repeat: repeat-y, repeat-y;
-  background-position: left top, right top;
-  background-size: var(--lace-band-size) auto;
+  left: calc(100% - var(--lace-band-size) / 2);
+  transform: translate(-50%, -50%) rotate(-90deg);
 }
 .paper {
   position: relative;
   z-index: 1;
   overflow: hidden;
+  min-height: 100vh;
   border: 1px solid rgba(173, 189, 197, .65);
   background: var(--paper);
 }
@@ -275,14 +280,14 @@ h1 em, h2 em { color: var(--blue-deep); font-weight: 400; }
 .site-footer { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px clamp(25px, 8vw, 100px); color: #80919a; font-size: 10px; letter-spacing: .08em; }
 
 @media (max-width: 760px) {
-  .lace-frame { width: calc(100% - 26px); margin: 16px auto; --lace-band-size: 54px; }
+  .lace-frame { width: calc(100% - 26px); margin: 0 auto; --lace-band-size: 54px; }
   .site-header { min-height: auto; align-items: flex-start; flex-direction: column; gap: 15px; padding: 20px 23px; }
   .site-header nav { justify-content: flex-start; gap: 11px 20px; }
   .site-header nav a { font-size: 9px; }
   .section { padding: 62px 25px; }
-  .hero { min-height: auto; grid-template-columns: 1fr; gap: 38px; padding-top: 63px; padding-bottom: 78px; }
+  .hero { min-height: auto; grid-template-columns: minmax(0, 1fr); gap: 38px; padding-top: 63px; padding-bottom: 78px; }
   h1 { font-size: clamp(48px, 12vw, 68px); }
-  .hero__art { width: min(76vw, 300px); justify-self: center; }
+  .hero__art { width: min(76vw, 300px); max-width: 100%; justify-self: center; }
   .hero__index { right: 25px; bottom: 24px; }
   .about, .experience { grid-template-columns: 1fr; gap: 19px; }
   .about__body { padding-top: 0; }
@@ -297,7 +302,7 @@ h1 em, h2 em { color: var(--blue-deep); font-weight: 400; }
 }
 @media (max-width: 480px) {
   body { font-size: 14px; }
-  .lace-frame { width: calc(100% - 18px); margin: 9px auto; --lace-band-size: 38px; }
+  .lace-frame { width: calc(100% - 18px); margin: 0 auto; --lace-band-size: 38px; }
   .site-header nav { gap: 8px 14px; }
   .site-header nav a { letter-spacing: .08em; }
   .section { padding: 52px 19px; }
@@ -319,6 +324,10 @@ h1 em, h2 em { color: var(--blue-deep); font-weight: 400; }
   .experience-entry { min-height: auto; }
   .experience-entry--volunteer { min-height: 170px; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 6px; padding: 17px 19px; font-size: 9px; }
+}
+@media (max-width: 360px) {
+  .lace-frame { --lace-band-size: 28px; }
+  h1 { font-size: clamp(36px, 12vw, 42px); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
