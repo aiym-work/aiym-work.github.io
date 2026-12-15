@@ -83,7 +83,7 @@ a { color: inherit; }
   background-size: auto 100%;
   content: "";
   pointer-events: none;
-  transform: translate(-50%, -50%) rotate(90deg);
+  transform: translate(-50%, -50%) rotate(-90deg);
 }
 .lace-frame::before {
   z-index: 2;
@@ -91,7 +91,7 @@ a { color: inherit; }
 .lace-frame::after {
   z-index: 3;
   left: calc(100% - var(--lace-band-size) / 2);
-  transform: translate(-50%, -50%) rotate(-90deg);
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 .paper {
   position: relative;
