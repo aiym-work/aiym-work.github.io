@@ -63,25 +63,31 @@ a { color: inherit; }
   z-index: 1;
   width: min(1120px, calc(100% - 56px));
   margin: 38px auto;
-  padding: 16px;
-  border: 1px solid rgba(106, 137, 157, .33);
-  border-radius: 10px;
-  background-color: #f7fafb;
-  background-image:
-    radial-gradient(circle, transparent 0 4px, rgba(122, 157, 178, .42) 4.5px 5.4px, transparent 5.9px),
-    radial-gradient(circle, rgba(255, 255, 255, .9) 0 2px, transparent 2.5px);
-  background-position: 0 0, 8px 8px;
-  background-size: 16px 16px;
+  --lace-band-size: 76px;
+  padding: var(--lace-band-size);
+  background: transparent;
   box-shadow: 0 24px 70px rgba(57, 84, 103, .18), 0 4px 12px rgba(57, 84, 103, .08);
 }
-.lace-frame::before {
+.lace-frame::before,
+.lace-frame::after {
   position: absolute;
-  z-index: 0;
-  inset: 5px;
-  border: 1px solid rgba(113, 145, 164, .35);
-  border-radius: 7px;
+  inset: 0;
   content: "";
   pointer-events: none;
+}
+.lace-frame::before {
+  z-index: 2;
+  background-image: url("assets/lace-trim-top.png"), url("assets/lace-trim.png");
+  background-repeat: repeat-x, repeat-x;
+  background-position: center top, center bottom;
+  background-size: auto var(--lace-band-size);
+}
+.lace-frame::after {
+  z-index: 3;
+  background-image: url("assets/lace-trim-left.png"), url("assets/lace-trim-right.png");
+  background-repeat: repeat-y, repeat-y;
+  background-position: left top, right top;
+  background-size: var(--lace-band-size) auto;
 }
 .paper {
   position: relative;
@@ -269,8 +275,7 @@ h1 em, h2 em { color: var(--blue-deep); font-weight: 400; }
 .site-footer { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px clamp(25px, 8vw, 100px); color: #80919a; font-size: 10px; letter-spacing: .08em; }
 
 @media (max-width: 760px) {
-  .lace-frame { width: calc(100% - 26px); margin: 16px auto; padding: 10px; }
-  .lace-frame::before { inset: 3px; }
+  .lace-frame { width: calc(100% - 26px); margin: 16px auto; --lace-band-size: 54px; }
   .site-header { min-height: auto; align-items: flex-start; flex-direction: column; gap: 15px; padding: 20px 23px; }
   .site-header nav { justify-content: flex-start; gap: 11px 20px; }
   .site-header nav a { font-size: 9px; }
@@ -292,7 +297,7 @@ h1 em, h2 em { color: var(--blue-deep); font-weight: 400; }
 }
 @media (max-width: 480px) {
   body { font-size: 14px; }
-  .lace-frame { width: calc(100% - 18px); margin: 9px auto; padding: 8px; }
+  .lace-frame { width: calc(100% - 18px); margin: 9px auto; --lace-band-size: 38px; }
   .site-header nav { gap: 8px 14px; }
   .site-header nav a { letter-spacing: .08em; }
   .section { padding: 52px 19px; }
