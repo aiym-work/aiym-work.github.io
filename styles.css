@@ -328,8 +328,8 @@ h1 em, h2 em { color: var(--welcome-pink); font-weight: 400; }
 @media (max-width: 480px) {
   body { font-size: 14px; }
   .lace-frame { width: calc(100% - 18px); margin: 0 auto; --lace-band-size: 38px; }
-  .site-header nav { gap: 8px 14px; }
-  .site-header nav a { letter-spacing: .08em; }
+  .site-header nav { flex-wrap: nowrap; gap: 6px; }
+  .site-header nav a { font-size: 8px; letter-spacing: .04em; white-space: nowrap; }
   .section { padding: 52px 19px; }
   .hero { padding-top: 50px; padding-bottom: 72px; }
   .hero .eyebrow { font-size: 8px; letter-spacing: .16em; }
