@@ -5,6 +5,7 @@
   --blue: #6b8ca5;
   --blue-deep: #42667e;
   --welcome-pink: #f6c3cb;
+  --nav-dusty-pink: #946b74;
   --blue-pale: #e9f0f4;
   --blue-wash: #f3f7f9;
   --paper: #fff;
@@ -146,14 +147,14 @@ a { color: inherit; }
 .wordmark__flower { color: var(--gold); font-size: 20px; }
 .site-header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 25px; }
 .site-header nav a, .site-footer a {
-  color: var(--welcome-pink);
   font-size: 11px;
   letter-spacing: .12em;
   text-decoration: none;
   text-transform: uppercase;
   transition: color .2s ease;
 }
-.site-header nav a:hover, .site-footer a:hover { color: var(--welcome-pink); }
+.site-header nav a, .site-header nav a:hover { color: var(--nav-dusty-pink); }
+.site-footer a, .site-footer a:hover { color: var(--welcome-pink); }
 .section { padding: clamp(64px, 8vw, 104px) clamp(25px, 8vw, 100px); }
 .hero {
   position: relative;
