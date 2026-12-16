@@ -87,11 +87,11 @@ a { color: inherit; }
 }
 .lace-frame::before {
   z-index: 2;
-  left: calc(var(--lace-band-size) / 2 + 1px);
+  left: calc(var(--lace-band-size) / 2 + 3px);
 }
 .lace-frame::after {
   z-index: 3;
-  left: calc(100% - var(--lace-band-size) / 2 - 1px);
+  left: calc(100% - var(--lace-band-size) / 2 - 3px);
   transform: translate(-50%, -50%) rotate(90deg);
 }
 .paper {
