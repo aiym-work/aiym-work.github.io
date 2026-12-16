@@ -102,6 +102,26 @@ a { color: inherit; }
   border: 1px solid rgba(173, 189, 197, .65);
   background: var(--paper);
 }
+.welcome-banner {
+  position: relative;
+  width: 100%;
+  min-height: 112px;
+  max-height: 282px;
+  aspect-ratio: 3.45 / 1;
+  overflow: hidden;
+  background: var(--paper);
+  line-height: 0;
+}
+.welcome-banner img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 240%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
 .site-header {
   min-height: 86px;
   display: flex;
