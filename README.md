@@ -24,13 +24,14 @@ After the first successful run, the site is available at <https://aiym-work.gith
 - `styles.css` — layout, responsive rules, gingham background, lace frame, colors, and CSS decorative details.
 - `scripts/lace-rails.js` — keeps the vertical lace rails the same height as the content panel.
 - `assets/flower.svg` — flower favicon.
-- `vecteezy_delicate-white-lace-ribbon-trim-with-scalloped-floral_87239088.png` — original lace image used unchanged on the side rails.
+- `assets/lace-rail.webp` — transparent WebP copy used on the side rails.
+- `vecteezy_delicate-white-lace-ribbon-trim-with-scalloped-floral_87239088.png` — original lace image, kept unchanged.
 - `.github/workflows/pages.yml` — GitHub Pages build and deployment workflow.
 
 ## Personalize the site
 
 - **Gingham pattern:** change `--gingham-blue`, `--gingham-check`, and `--fabric-thread` near the top of `styles.css`. The repeating gradients make the checks; `body::before` adds the woven grain.
-- **Side lace:** adjust `--lace-band-size` in `.lace-frame`. The original lace PNG is referenced directly and is not altered.
+- **Side lace:** adjust `--lace-band-size` in `.lace-frame`. The site uses a display-sized WebP copy; the original PNG remains unchanged.
 - **Colors:** edit the custom properties in the `:root` block at the start of `styles.css`.
 - **Decorative details:** change `.ornament-star`, the `.compass` and `.map-visual` SVG markup in `index.html`, or `assets/flower.svg`.
 - **Content and contact:** edit the matching sections in `index.html`. Keep project descriptions aligned with the confirmed CV and change the contact email there if needed.

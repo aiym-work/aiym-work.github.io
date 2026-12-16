@@ -77,7 +77,7 @@ a { color: inherit; }
   left: calc(var(--lace-band-size) / 2);
   width: var(--lace-run-length, 100%);
   height: var(--lace-band-size);
-  background-image: url("vecteezy_delicate-white-lace-ribbon-trim-with-scalloped-floral_87239088.png");
+  background-image: url("assets/lace-rail.webp");
   background-repeat: repeat-x;
   background-position: left center;
   background-size: auto 100%;
@@ -87,10 +87,11 @@ a { color: inherit; }
 }
 .lace-frame::before {
   z-index: 2;
+  left: calc(var(--lace-band-size) / 2 + 1px);
 }
 .lace-frame::after {
   z-index: 3;
-  left: calc(100% - var(--lace-band-size) / 2);
+  left: calc(100% - var(--lace-band-size) / 2 - 1px);
   transform: translate(-50%, -50%) rotate(90deg);
 }
 .paper {
