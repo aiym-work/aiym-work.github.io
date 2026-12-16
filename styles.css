@@ -106,8 +106,8 @@ a { color: inherit; }
   position: relative;
   width: 100%;
   min-height: 68px;
-  max-height: 170px;
-  aspect-ratio: 5.5 / 1;
+  max-height: 154px;
+  aspect-ratio: 6.1 / 1;
   overflow: hidden;
   background: var(--paper);
   line-height: 0;
@@ -117,7 +117,7 @@ a { color: inherit; }
   top: 50%;
   left: 50%;
   display: block;
-  width: 144%;
+  width: 130%;
   max-width: none;
   height: auto;
   transform: translate(-50%, -50%);
@@ -302,6 +302,8 @@ h1 em, h2 em { color: var(--blue-deep); font-weight: 400; }
 
 @media (max-width: 760px) {
   .lace-frame { width: calc(100% - 26px); margin: 0 auto; --lace-band-size: 54px; }
+  .welcome-banner { min-height: 48px; max-height: 110px; aspect-ratio: 7.5 / 1; }
+  .welcome-banner img { width: 108%; }
   .site-header { min-height: auto; align-items: flex-start; flex-direction: column; gap: 15px; padding: 20px 23px; }
   .site-header nav { justify-content: flex-start; gap: 11px 20px; }
   .site-header nav a { font-size: 9px; }
